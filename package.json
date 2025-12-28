@@ -1,0 +1,21 @@
+{
+  "name": "playwright-bdd-framework",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:headed": "PWDEBUG=1 cucumber-js",
+    "test:smoke": "cucumber-js --tags '@smoke'",
+    "test:regression": "cucumber-js --tags '@regression'",
+    "test:parallel": "cucumber-js --parallel 4",
+    "report": "npx playwright show-report"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.0.0",
+    "@playwright/test": "^1.57.0",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.1.0"
+  },
+  "overrides": {
+    "reflect-metadata": "0.2.2"
+  }
+}

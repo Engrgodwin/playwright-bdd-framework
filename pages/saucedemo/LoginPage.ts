@@ -4,7 +4,14 @@ export class LoginPage {
   constructor(private page: Page) {}
 
   async open() {
-    await this.page.goto("https://www.saucedemo.com/");
+    // Navigate to the page - use domcontentloaded for faster, more reliable loading
+    await this.page.goto("https://www.saucedemo.com/", { 
+      waitUntil: "domcontentloaded",
+      timeout: 30000 
+    });
+    
+    // Wait for the login form to be visible - this ensures the page is fully rendered
+    await this.page.waitForSelector("#user-name", { state: "visible", timeout: 20000 });
   }
 
   async login(username: string, password: string) {
